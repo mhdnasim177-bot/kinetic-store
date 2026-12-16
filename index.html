@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b14">
+  <title>MY WEBSITE — Gadget Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">M</span><span>MY <b>WEBSITE</b><small>GADGET FINDER</small></span></a>
+    <div class="top-actions"><span class="live-dot"></span><span class="top-label">PRODUCT DISCOVERY</span><button id="logoutBtn" class="btn btn-ghost hidden">Log out</button></div>
+  </header>
+
+  <main>
+    <section id="setupPanel" class="auth-wrap hidden">
+      <div class="auth-card">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR GADGET DESTINATION</div>
+        <h1>Discover <span>better tech.</span></h1>
+        <p class="muted">Sign in to explore gadget finds from Meesho.</p>
+        <div class="auth-tabs"><button class="tab active" data-mode="login">Sign in</button><button class="tab" data-mode="signup">Create account</button></div>
+        <form id="authForm">
+          <label>Email address<input id="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
+          <label>Password<input id="password" type="password" placeholder="At least 6 characters" minlength="6" autocomplete="current-password" required></label>
+          <button id="authSubmit" class="btn btn-primary full" type="submit">Sign in <span>↗</span></button>
+        </form>
+        <p id="authMessage" class="message" aria-live="polite"></p>
+        <p class="fineprint">By continuing, you agree that your account email and successful sign-in time may be recorded for site security and admin activity logs.</p>
+      </div>
+      <div class="auth-side"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-chip chip-a">✦ CURATED TECH</div><div class="hero-chip chip-b">⌁ SMART FINDS</div><div class="hero-glyph">M<span>✦</span></div><p>Find your next<br><b>favourite gadget.</b></p></div>
+    </section>
+
+    <section id="appPanel" class="hidden">
+      <section class="hero">
+        <div><div class="eyebrow"><span class="live-dot"></span> THE GADGET EDIT</div><h1>Small tech.<br><span>Big upgrades.</span></h1><p class="muted">Discover useful gadgets and explore their listings on Meesho.</p></div>
+        <div class="hero-art"><div class="hero-ring"></div><div class="hero-device">✳</div><span class="art-label">TECH / FINDS / DAILY</span></div>
+      </section>
+      <section class="search-panel">
+        <div class="search-heading"><div><span class="eyebrow">FIND SOMETHING GOOD</span><h2>Explore products</h2></div><span class="source-pill">MEESHO DISCOVERY</span></div>
+        <form id="searchForm" class="searchbar"><span>⌕</span><input id="searchInput" placeholder="Search earbuds, smartwatch, speakers..." value="bluetooth earbuds"><button class="btn btn-primary" type="submit">Search <span>↗</span></button></form>
+        <div class="quick-tags"><button data-query="bluetooth earbuds">Earbuds</button><button data-query="smart watch">Smart watches</button><button data-query="bluetooth speaker">Speakers</button><button data-query="mobile accessories">Accessories</button><button data-query="gaming accessories">Gaming</button></div>
+      </section>
+      <section class="results-head"><div><span class="eyebrow">THE LATEST FINDS</span><h2 id="resultsTitle">Popular gadgets</h2></div><span id="resultCount" class="muted small"></span></section>
+      <div id="status" class="status">Sign in to begin exploring.</div>
+      <section id="productGrid" class="product-grid"></section>
+      <footer class="footer"><span>MY WEBSITE <b>✦</b></span><span>Product data supplied by a third-party search provider. Prices and availability may change on Meesho.</span></footer>
+      <section id="adminPanel" class="admin-panel hidden">
+        <div class="results-head"><div><span class="eyebrow">PRIVATE AREA</span><h2>Admin activity</h2></div><button id="refreshLogs" class="btn btn-ghost">Refresh ↻</button></div>
+        <p class="muted small">Recent successful sign-ins. Passwords are never collected or displayed.</p>
+        <div class="table-wrap"><table><thead><tr><th>EMAIL</th><th>EVENT</th><th>DATE / TIME</th></tr></thead><tbody id="logsBody"><tr><td colspan="3">Loading…</td></tr></tbody></table></div>
+      </section>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
